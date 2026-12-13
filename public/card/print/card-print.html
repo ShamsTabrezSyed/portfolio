@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shams Tabrez Syed — Card (print)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page{ size:3.75in 2.25in; margin:0; }
+  *,*::before,*::after{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0;padding:0;background:#0a0c12}
+  body{font-family:'Space Grotesk',system-ui,sans-serif;color:#eef4ff}
+  .card{
+    position:relative;width:3.75in;height:2.25in;overflow:hidden;
+    background:#05060a;page-break-after:always;break-after:page;
+  }
+  .card:last-child{page-break-after:auto;break-after:auto}
+  @media screen{
+    body{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:22px}
+    .card{box-shadow:0 18px 50px -18px #000;border-radius:2px}
+  }
+
+  /* shared fx */
+  .glow{position:absolute;inset:0;pointer-events:none}
+  .glow::before{
+    content:'';position:absolute;left:-12%;top:-55%;width:80%;height:150%;
+    background:radial-gradient(closest-side,rgba(34,211,238,.34),transparent 72%);filter:blur(16px);
+  }
+  .glow::after{
+    content:'';position:absolute;right:-18%;bottom:-60%;width:85%;height:150%;
+    background:radial-gradient(closest-side,rgba(168,85,247,.32),transparent 72%);filter:blur(18px);
+  }
+  .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.055) .5pt,transparent .5pt),
+                     linear-gradient(90deg,rgba(255,255,255,.055) .5pt,transparent .5pt);
+    background-size:.22in .22in;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);
+    mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);
+  }
+  .grain{
+    position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+
+  /* ---------- front ---------- */
+  .front .inner{position:absolute;inset:0;padding:.30in .32in;display:flex;flex-direction:column;justify-content:space-between}
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .idmark{display:flex;align-items:center;gap:.09in}
+  .badge{
+    width:.30in;height:.30in;border-radius:.09in;display:grid;place-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:6.2pt;letter-spacing:.02em;color:#dffbff;
+    background:linear-gradient(150deg,rgba(34,211,238,.32),rgba(168,85,247,.32));
+    border:.5pt solid rgba(255,255,255,.28);
+    box-shadow:0 0 12px rgba(34,211,238,.45), inset 0 .5pt 0 rgba(255,255,255,.35);
+  }
+  .idtxt{font-size:4.6pt;letter-spacing:.19em;color:#8ea0b8;line-height:1.9}
+  .tag{
+    font-size:4.4pt;letter-spacing:.2em;color:#9fe9f7;
+    padding:.035in .07in;border:.5pt solid rgba(34,211,238,.32);border-radius:.05in;
+    background:rgba(34,211,238,.08);
+  }
+  .name{
+    margin:0;font-size:17pt;line-height:.96;letter-spacing:-.035em;font-weight:600;white-space:nowrap;
+  }
+  .name .dot{color:#22d3ee}
+  .role{
+    margin:.055in 0 0;font-family:'JetBrains Mono',monospace;
+    font-size:5.1pt;letter-spacing:.13em;text-transform:uppercase;color:#a8b6cb;
+  }
+  .role b{color:#e8f7ff;font-weight:500}
+  .role .sep{color:#4e5a70;margin:0 .05in}
+  .footline{display:flex;align-items:flex-end;justify-content:space-between;gap:.1in}
+  .rule{
+    height:.9pt;flex:1;margin-bottom:.055in;
+    background:linear-gradient(90deg,rgba(34,211,238,.85),rgba(168,85,247,.65),rgba(255,255,255,.06));
+    border-radius:1pt;
+  }
+  .url{font-size:4.5pt;letter-spacing:.09em;color:#8494ac;white-space:nowrap}
+  .loc{font-size:4.5pt;letter-spacing:.16em;color:#5f6b80;white-space:nowrap}
+
+  /* ---------- back ---------- */
+  .back .inner{position:absolute;inset:0;padding:.28in .30in;display:flex;gap:.20in;align-items:center}
+  .qrwrap{
+    flex:0 0 auto;width:1.16in;height:1.16in;background:#fff;border-radius:.10in;padding:.055in;
+    box-shadow:0 0 0 .5pt rgba(255,255,255,.35), 0 0 18px rgba(34,211,238,.35);
+  }
+  .qrwrap img{width:100%;height:100%;display:block;image-rendering:pixelated}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .scan{font-size:4.4pt;letter-spacing:.24em;color:#7ee8fa;margin:0 0 .035in}
+  .scan-line{height:.8pt;width:.34in;background:linear-gradient(90deg,#22d3ee,transparent);margin:0 0 .075in}
+  .bname{font-size:8.4pt;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0 0 .03in}
+  .bmeta{font-family:'JetBrains Mono',monospace;font-size:4.3pt;letter-spacing:.11em;color:#8695ab;margin:0 0 .075in}
+  .contact{display:flex;flex-direction:column;gap:.035in}
+  .contact span{
+    font-family:'JetBrains Mono',monospace;font-size:4.55pt;letter-spacing:.02em;color:#c2cfe2;
+    display:flex;align-items:center;gap:.055in;white-space:nowrap;
+  }
+  .contact i{width:2.2pt;height:2.2pt;border-radius:50%;background:#22d3ee;flex:0 0 auto;box-shadow:0 0 4px #22d3ee}
+  .contact .v{color:#7d8ca2}
+  .corner{
+    position:absolute;right:.24in;bottom:.20in;width:.20in;height:.20in;border-radius:.06in;
+    display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:4pt;color:#a9f0ff;
+    border:.5pt solid rgba(34,211,238,.35);background:rgba(34,211,238,.1);
+  }
+  .corner::before{
+    content:'';position:absolute;inset:-1.5pt;border-radius:.075in;border:.5pt solid rgba(168,85,247,.28);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ FRONT ============ -->
+<div class="card front">
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="grain"></div>
+
+  <div class="inner">
+    <div class="top">
+      <div class="idmark">
+        <div class="badge">SS</div>
+        <div class="idtxt mono">Shams Tabrez Syed</div>
+      </div>
+      <div class="tag mono">AI / ML</div>
+    </div>
+
+    <div>
+      <h1 class="name">Shams Tabrez Syed<span class="dot">.</span></h1>
+      <p class="role"><b>Lead AI/ML Engineer</b><span class="sep">/</span>Founder, Sahfir Global</p>
+    </div>
+
+    <div class="footline">
+      <div class="rule"></div>
+      <div class="url mono">shamstabrezsyed.github.io/portfolio/card</div>
+      <div class="loc mono">Dallas</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BACK ============ -->
+<div class="card back">
+  <div class="glow"></div>
+  <div class="grid"></div>
+  <div class="grain"></div>
+
+  <div class="inner">
+    <div class="qrwrap">
+      <img src="../qr/card-qr.svg" alt="QR code to Shams Tabrez Syed's card">
+    </div>
+
+    <div class="info">
+      <p class="scan mono">Scan to connect</p>
+      <div class="scan-line"></div>
+      <p class="bname">Shams Tabrez Syed</p>
+      <p class="bmeta">AI / ML ENGINEER · SAHFIR GLOBAL</p>
+
+      <div class="contact">
+        <span><i></i>sshams.2851@gmail.com</span>
+        <span><i></i>+1 (469) 449-6024</span>
+        <span><i></i><span class="v">linkedin.com/in/shams-syed</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="corner">SS</div>
+</div>
+
+</body>
+</html>
