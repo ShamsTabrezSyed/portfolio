@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shams Tabrez Syed — Lead AI/ML Engineer</title>
-<meta name="description" content="Lead AI/ML Engineer and founder of Sahfir Global. GenAI, RAG and MLOps systems that ship. Based in Dallas, TX.">
+<title>Shams Tabrez Syed — AI/ML Engineer &amp; Founder</title>
+<meta name="description" content="Lead AI/ML engineer, founder of Sahfir Global and Prestige Moments photo booth. GenAI, RAG, MLOps and clinical systems. Dallas, TX.">
 <meta name="theme-color" content="#05060a">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305060a'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' fill='%2322d3ee' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
 <link rel="canonical" href="https://shamstabrezsyed.github.io/portfolio/card/">
 
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Shams Tabrez Syed — Lead AI/ML Engineer">
-<meta property="og:description" content="GenAI, RAG and MLOps systems that ship. Founder of Sahfir Global. Dallas, TX.">
+<meta property="og:title" content="Shams Tabrez Syed — AI/ML Engineer &amp; Founder">
+<meta property="og:description" content="GenAI, RAG and MLOps systems that ship. Founder of Sahfir Global and Prestige Moments photo booth. Dallas, TX.">
 <meta property="og:url" content="https://shamstabrezsyed.github.io/portfolio/card/">
 <meta property="og:image" content="https://shamstabrezsyed.github.io/portfolio/card/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shams Tabrez Syed, Lead AI/ML Engineer">
+<meta property="og:image:alt" content="Shams Tabrez Syed, AI/ML engineer and founder">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://shamstabrezsyed.github.io/portfolio/card/og.jpg">
 
@@ -31,7 +31,9 @@
   "@type": "Person",
   "name": "Shams Tabrez Syed",
   "jobTitle": "Lead AI/ML Engineer",
+  "description": "AI/ML engineer, founder of Sahfir Global (IT operations and digital marketing) and Prestige Moments photo booth.",
   "worksFor": { "@type": "Organization", "name": "Sahfir Global", "url": "https://www.sahfirsolutions.com" },
+  "knowsAbout": ["Generative AI", "Retrieval-augmented generation", "Clinical NLP", "MLOps", "Digital marketing", "Photo booth events"],
   "url": "https://shamstabrezsyed.github.io/portfolio/card/",
   "address": { "@type": "PostalAddress", "addressLocality": "Dallas", "addressRegion": "TX" },
   "sameAs": [
@@ -192,14 +194,27 @@ h1{
   margin:0 0 12px;font-weight:600;
 }
 h1 .dot{color:var(--cyan)}
-.role{
-  font-size:.95rem;color:var(--muted);margin:0 0 16px;line-height:1.5;
+.roles{
+  display:inline-flex;flex-direction:column;align-items:flex-start;gap:7px;
+  margin:0 0 18px;text-align:left;
 }
-.role b{color:var(--ink);font-weight:500}
-.role .sep{color:var(--faint);margin:0 6px}
+.role-line{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:#93a1b8;line-height:1.35;
+}
+.role-line i{
+  width:4px;height:4px;border-radius:50%;flex:0 0 auto;
+  background:var(--c,#22d3ee);box-shadow:0 0 9px var(--c,#22d3ee);
+}
+.role-line b{color:#dfe9f7;font-weight:500}
+.role-line a{color:#dfe9f7;border-bottom:1px solid rgba(96,165,250,.35);padding-bottom:1px;transition:color .2s,border-color .2s}
+.role-line a:hover{color:#8fd8ff;border-color:rgba(96,165,250,.8)}
 .pitch{
   color:#b9c4d6;font-size:.98rem;margin:0 auto 22px;max-width:44ch;text-wrap:pretty;
 }
+.pitch p{margin:0 0 10px}
+.pitch p:last-child{margin:0}
 .pitch strong{color:#fff;font-weight:500}
 
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:26px}
@@ -241,6 +256,17 @@ h1 .dot{color:var(--cyan)}
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);display:block;margin-top:4px}
+.stats.alt{margin-top:0;margin-bottom:8px}
+.lane-label{
+  display:flex;align-items:center;gap:10px;margin:18px 0 10px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#6f7c92;
+}
+.lane-label::before,.lane-label::after{
+  content:'';height:1px;flex:1;
+  background:linear-gradient(90deg,transparent,var(--line),transparent);
+}
+.lane-label::before{background:linear-gradient(90deg,transparent,var(--line))}
+.lane-label::after{background:linear-gradient(90deg,var(--line),transparent)}
 
 /* ============ links ============ */
 .links{padding:38px 0 10px}
@@ -314,6 +340,10 @@ h1 .dot{color:var(--cyan)}
   color:var(--faint);margin-bottom:7px;
 }
 .field label em{font-style:normal;letter-spacing:.06em;text-transform:none;color:#7a869c;font-size:9px}
+.field .flabel{
+  display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:7px;
+}
 .field input,.field textarea,.field select{
   width:100%;padding:13px 15px;border-radius:13px;font:inherit;font-size:16px;
   color:var(--ink);background:rgba(255,255,255,.035);
@@ -417,10 +447,55 @@ footer{
 .boot-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:bootBar 1.25s cubic-bezier(.4,0,.2,1) both}
 @keyframes bootBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
+/* ============ reviews ============ */
+.reviews{padding:44px 0 4px}
+.review-cta{
+  position:relative;overflow:hidden;text-align:center;
+  border-radius:20px;border:1px solid var(--line);padding:24px 22px;
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 26px 60px -40px #000;
+}
+.review-cta::before{
+  content:'';position:absolute;left:50%;top:-70%;width:80%;height:150%;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(34,211,238,.16),transparent 72%);pointer-events:none;
+}
+.review-stars{position:relative;display:flex;gap:5px;justify-content:center;margin-bottom:12px}
+.review-stars svg{width:17px;height:17px;fill:#67e8f9;filter:drop-shadow(0 0 7px rgba(34,211,238,.55))}
+.review-cta h3{position:relative;margin:0 0 7px;font-size:1.05rem;letter-spacing:-.01em}
+.review-cta p{position:relative;margin:0 auto 18px;max-width:34ch;font-size:.84rem;color:var(--muted)}
+.btn-review{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:0 22px;border-radius:13px;font-weight:600;font-size:.88rem;color:#041219;
+  background:linear-gradient(135deg,#8af0ff,#22d3ee 45%,#a78bfa);
+  box-shadow:0 14px 36px -16px rgba(34,211,238,.8),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .15s,filter .2s;
+}
+.btn-review:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-review svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.review-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.review-card{border-radius:16px;border:1px solid rgba(255,255,255,.085);background:rgba(255,255,255,.032);padding:16px 16px 14px}
+.review-card .review-stars{justify-content:flex-start;gap:3px;margin-bottom:9px}
+.review-card .review-stars svg{width:12px;height:12px}
+.review-quote{margin:0 0 12px;font-size:.88rem;line-height:1.6;color:#c3cfe1;text-wrap:pretty}
+.review-who{display:flex;align-items:center;gap:10px}
+.review-av{
+  flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;color:#051019;
+  background:linear-gradient(150deg,#8af0ff,#a78bfa);
+}
+.review-name{font-size:.8rem;color:#e8f1ff;line-height:1.2}
+.review-meta{display:block;margin-top:3px;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:#7b879c}
+.review-empty{
+  margin-top:12px;padding:20px 18px;border-radius:16px;text-align:center;
+  border:1px dashed rgba(255,255,255,.13);color:#7f8ba1;font-size:.8rem;line-height:1.55;
+}
+
 /* ============ dialog ============ */
 dialog{
   border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;
   width:min(340px,calc(100% - 32px));
+  max-height:calc(100dvh - 40px);overflow:auto;
   background:linear-gradient(165deg,#0c1420,#070a10 70%);
   color:var(--ink);box-shadow:0 40px 100px -30px #000;
 }
@@ -445,6 +520,16 @@ dialog[open]{animation:popIn .25s ease both}
 .dlg-actions .text{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#dbe7f7}
 .dlg-actions .wa{grid-column:1 / -1;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.32);color:#7ef0aa}
 .dlg-actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rate{display:flex;gap:2px;margin:0 0 12px}
+.rate .star{
+  width:38px;height:42px;display:grid;place-items:center;border:0;background:none;
+  font-size:21px;line-height:1;color:#39445a;padding:0;
+  transition:color .15s,transform .15s,text-shadow .15s;
+}
+.rate .star.on{color:#67e8f9;text-shadow:0 0 12px rgba(34,211,238,.65)}
+.rate .star:active{transform:scale(.88)}
+.dlg-form .field{margin-bottom:12px}
+.dlg-form .field textarea{min-height:88px}
 .tiny{font-size:.71rem;color:#7c879c;line-height:1.5;margin:14px 0 0}
 .qr-box{
   background:#fff;border-radius:16px;padding:12px;margin:4px 0 14px;
@@ -488,6 +573,11 @@ dialog[open]{animation:popIn .25s ease both}
   .link-card{padding:17px 18px}
   .row2{grid-template-columns:1fr 1fr}
 }
+@media (max-width:380px){
+  dialog{padding:20px}
+  .dlg-form .field{margin-bottom:10px}
+  .dlg-form .field textarea{min-height:76px}
+}
 @media (min-width:900px){
   h1{font-size:3.9rem}
   .hero{padding:56px 0 48px}
@@ -527,10 +617,10 @@ dialog[open]{animation:popIn .25s ease both}
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M9 7h1.5M13.5 7H15M9 11h1.5M13.5 11H15M9 15h1.5M13.5 15H15"/><path d="M10 21v-2.5h4V21"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></symbol>
-  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.7 5.38-5.26 5.67.42.36.79 1.08.79 2.18v3.23c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h2.2l1.4-2.1c.3-.5.9-.8 1.5-.8h5.8c.6 0 1.2.3 1.5.8l1.4 2.1H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13.5" r="4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.17l-5.7 3-1.09-6.36L.59 9.31l6.38-.93L12 2.6Z"/></symbol>
   <symbol id="i-sms" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.2-.6L3 21l1.7-4.2a8.2 8.2 0 0 1-1.2-4.3 8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.5 8.4Z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3 14.5 21l-4-8.5L2 8.5 21 3Z"/></symbol>
@@ -564,17 +654,34 @@ dialog[open]{animation:popIn .25s ease both}
       <div class="status"><i></i> Open to select projects</div>
 
       <h1>Shams Tabrez Syed<span class="dot">.</span></h1>
-      <p class="role">
-        <b>Lead AI/ML Engineer</b><span class="sep">·</span>Founder, Sahfir Global
-      </p>
-      <p class="pitch">
-        I build AI systems that ship — <strong>RAG pipelines</strong>, clinical NLP, and
-        <strong>MLOps</strong> that hold up under real traffic. Seven years across fintech and
-        healthcare, from prototype to millions of documents a day.
-      </p>
+
+      <div class="roles">
+        <span class="role-line" style="--c:#22d3ee"><i aria-hidden="true"></i><b>Lead AI/ML Engineer</b></span>
+        <span class="role-line" style="--c:#60a5fa"><i aria-hidden="true"></i><a href="https://www.sahfirsolutions.com" target="_blank" rel="noopener">Founder, Sahfir Global</a></span>
+        <!-- Prestige Moments: swap this span for <a href="..."> once the site or Instagram is live -->
+        <span class="role-line" style="--c:#fbbf24"><i aria-hidden="true"></i>Prestige Moments &middot; Photo Booth</span>
+      </div>
+
+      <div class="pitch">
+        <p>
+          I build AI systems that hold up under real traffic — <strong>RAG pipelines</strong>,
+          clinical NLP and <strong>MLOps</strong>. Seven years across fintech and healthcare, from
+          prototype to millions of documents a day. Two of the builds I&rsquo;m proudest of are
+          clinical: a <strong>therapeutic blood-cancer device</strong> and a
+          <strong>cancer-detection service</strong>.
+        </p>
+        <p>
+          I also run the businesses around it. <strong>Sahfir Global</strong> is mine — IT operations
+          and digital marketing for growing businesses, from help desk and cloud to custom software
+          and the campaigns that fill the pipeline. <strong>Prestige Moments</strong> is the other
+          side: photo booth for weddings, corporate nights and celebrations across Texas, Dallas
+          first.
+        </p>
+        <p>Different lanes, same standard — show up, do it properly, measure the result.</p>
+      </div>
 
       <div class="chips">
-        <span>GenAI &amp; RAG</span><span>Clinical NLP</span><span>MLOps</span><span>Fintech</span><span>Healthcare</span>
+        <span>GenAI &amp; RAG</span><span>Clinical NLP</span><span>MLOps</span><span>Digital Marketing</span><span>Photo Booth</span>
       </div>
 
       <nav class="rail" aria-label="Quick contact">
@@ -605,25 +712,24 @@ dialog[open]{animation:popIn .25s ease both}
       <div class="stat"><b data-count="15" data-suffix="K/day">15K/day</b><span>Throughput</span></div>
     </div>
 
+    <p class="lane-label" data-reveal>Also running</p>
+
+    <div class="stats alt" data-reveal>
+      <div class="stat"><b>100s</b><span>Clients served</span></div>
+      <div class="stat"><b>2</b><span>Divisions</span></div>
+      <div class="stat"><b>4</b><span>Industries</span></div>
+      <div class="stat"><b>TX</b><span>Booth coverage</span></div>
+    </div>
+
     <!-- links -->
     <section class="links" aria-labelledby="links-h">
       <p class="eyebrow">Connect</p>
       <h2 id="links-h" data-reveal>Pick a door.</h2>
-      <p class="lede" data-reveal style="--d:60ms">The company, the code, the work history — or book the booth.</p>
+      <p class="lede" data-reveal style="--d:60ms">The work history, the booth, my company — or the full portfolio.</p>
 
       <div class="link-list">
-        <a class="link-card" href="https://www.sahfirsolutions.com" target="_blank" rel="noopener" data-tilt data-reveal
-           style="--accent:#22d3ee;--soft:rgba(34,211,238,.2);--edge:rgba(34,211,238,.4)">
-          <div class="icon-tile"><svg class="line" aria-hidden="true"><use href="#i-building"/></svg></div>
-          <div class="link-body">
-            <b>Sahfir Global <span class="badge">My company</span></b>
-            <span>IT operations &amp; digital marketing</span>
-          </div>
-          <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
-        </a>
-
         <a class="link-card" href="https://www.linkedin.com/in/shams-syed" target="_blank" rel="noopener" data-tilt data-reveal
-           style="--accent:#60a5fa;--soft:rgba(96,165,250,.2);--edge:rgba(96,165,250,.4);--d:40ms">
+           style="--accent:#60a5fa;--soft:rgba(96,165,250,.2);--edge:rgba(96,165,250,.4)">
           <div class="icon-tile"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></div>
           <div class="link-body">
             <b>LinkedIn</b>
@@ -632,12 +738,22 @@ dialog[open]{animation:popIn .25s ease both}
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
 
-        <a class="link-card" href="https://github.com/ShamsTabrezSyed" target="_blank" rel="noopener" data-tilt data-reveal
-           style="--accent:#a78bfa;--soft:rgba(167,139,250,.2);--edge:rgba(167,139,250,.4);--d:80ms">
-          <div class="icon-tile"><svg aria-hidden="true"><use href="#i-github"/></svg></div>
+        <a class="link-card" href="#work" data-tilt data-reveal data-intent-link="booth"
+           style="--accent:#fbbf24;--soft:rgba(251,191,36,.2);--edge:rgba(251,191,36,.4);--d:40ms">
+          <div class="icon-tile"><svg class="line" aria-hidden="true"><use href="#i-camera"/></svg></div>
           <div class="link-body">
-            <b>GitHub</b>
-            <span>Code, experiments, open work</span>
+            <b>Prestige Moments <span class="badge">Photo booth</span></b>
+            <span>Weddings, corporate &amp; celebrations — check a date</span>
+          </div>
+          <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+        </a>
+
+        <a class="link-card" href="https://www.sahfirsolutions.com" target="_blank" rel="noopener" data-tilt data-reveal
+           style="--accent:#22d3ee;--soft:rgba(34,211,238,.2);--edge:rgba(34,211,238,.4);--d:80ms">
+          <div class="icon-tile"><svg class="line" aria-hidden="true"><use href="#i-building"/></svg></div>
+          <div class="link-body">
+            <b>Sahfir Global <span class="badge">My company</span></b>
+            <span>IT operations &amp; digital marketing</span>
           </div>
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
@@ -651,16 +767,49 @@ dialog[open]{animation:popIn .25s ease both}
           </div>
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
+      </div>
+    </section>
 
-        <a class="link-card" href="#work" data-tilt data-reveal data-intent-link="booth"
-           style="--accent:#fbbf24;--soft:rgba(251,191,36,.2);--edge:rgba(251,191,36,.4);--d:160ms">
-          <div class="icon-tile"><svg class="line" aria-hidden="true"><use href="#i-camera"/></svg></div>
-          <div class="link-body">
-            <b>Photobooth</b>
-            <span>Weddings, corporate &amp; celebrations — check a date</span>
-          </div>
-          <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
-        </a>
+    <!-- reviews -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-h">
+      <p class="eyebrow">Reviews</p>
+      <h2 id="reviews-h" data-reveal>Word of mouth.</h2>
+      <p class="lede" data-reveal style="--d:60ms">Worked with me? Say it here — the honest version.</p>
+
+      <div class="review-cta" data-reveal style="--d:100ms">
+        <div class="review-stars" aria-hidden="true">
+          <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+        </div>
+        <h3>Leave a review</h3>
+        <p>Clients, teammates, event hosts — anyone who has seen the work up close. Every review is read, and published once I&rsquo;ve confirmed it&rsquo;s from a real person.</p>
+        <button type="button" class="btn-review" id="btnReview">
+          <svg aria-hidden="true"><use href="#i-send"/></svg> Write a review
+        </button>
+      </div>
+
+      <!-- ============================================================
+           APPROVED REVIEWS — paste new ones here, newest first.
+
+           Copy this template per review and delete the empty state
+           paragraph inside #reviewList:
+
+           <article class="review-card">
+             <div class="review-stars" aria-label="5 out of 5">
+               <svg aria-hidden="true"><use href="#i-star"/></svg>
+             </div>
+             <p class="review-quote">&ldquo;Quote goes here.&rdquo;</p>
+             <div class="review-who">
+               <span class="review-av" aria-hidden="true">AB</span>
+               <div>
+                 <b class="review-name">Full Name</b>
+                 <span class="review-meta">Role, Company &middot; Client</span>
+               </div>
+             </div>
+           </article>
+           ============================================================ -->
+
+      <div class="review-list" id="reviewList">
+        <p class="review-empty">No reviews published yet — yours would be the first.</p>
       </div>
     </section>
 
@@ -839,6 +988,85 @@ dialog[open]{animation:popIn .25s ease both}
   </div>
 </dialog>
 
+<!-- review dialog -->
+<dialog id="reviewDlg" aria-labelledby="reviewTitle">
+  <button class="dlg-close" type="button" data-close aria-label="Close">
+    <svg aria-hidden="true"><use href="#i-close"/></svg>
+  </button>
+  <p class="eyebrow" id="reviewTitle" style="margin-bottom:16px">Leave a review</p>
+
+  <form class="dlg-form" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="729f60ea-a60a-4074-8a60-0f5fced7cfcc">
+    <input type="hidden" name="subject" value="New review — QR card">
+    <input type="hidden" name="from_name" value="Shams — QR Card">
+    <input type="hidden" name="type" value="review">
+    <input type="hidden" name="rating" id="ratingValue" value="5">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+    <div class="field" id="rf-name">
+      <label for="rname">Your name</label>
+      <input id="rname" name="name" type="text" autocomplete="name" placeholder="Who&rsquo;s writing" required>
+      <p class="err">Please add your name.</p>
+    </div>
+
+    <div class="field" id="rf-email">
+      <label for="remail">Email <em>not published</em></label>
+      <input id="remail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" required>
+      <p class="err">That email doesn&rsquo;t look right.</p>
+    </div>
+
+    <div class="field">
+      <label for="rrole">Role / company <em>optional</em></label>
+      <input id="rrole" name="role" type="text" placeholder="e.g. CTO, NanoCure AI">
+    </div>
+
+    <div class="field">
+      <label for="rrel">How do you know me?</label>
+      <select id="rrel" name="relationship">
+        <option>Client</option>
+        <option>Teammate</option>
+        <option>Event host</option>
+        <option>Someone else</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="ratingLabel">Rating</span>
+      <div class="rate" id="rateGroup" role="radiogroup" aria-labelledby="ratingLabel">
+        <button type="button" class="star" role="radio" aria-checked="false" aria-label="1 star" data-v="1">&#9733;</button>
+        <button type="button" class="star" role="radio" aria-checked="false" aria-label="2 stars" data-v="2">&#9733;</button>
+        <button type="button" class="star" role="radio" aria-checked="false" aria-label="3 stars" data-v="3">&#9733;</button>
+        <button type="button" class="star" role="radio" aria-checked="false" aria-label="4 stars" data-v="4">&#9733;</button>
+        <button type="button" class="star on" role="radio" aria-checked="true" aria-label="5 stars" data-v="5">&#9733;</button>
+      </div>
+    </div>
+
+    <div class="field" id="rf-text">
+      <label for="rtext">Your review</label>
+      <textarea id="rtext" name="review" placeholder="What was it like working together? Specific helps — what landed, and what I could do better." required></textarea>
+      <p class="err">A sentence or two, please.</p>
+    </div>
+
+    <button class="submit" type="submit" id="reviewBtn">
+      <span id="reviewLabel">Send review</span>
+      <svg aria-hidden="true"><use href="#i-send"/></svg>
+    </button>
+    <div class="status-msg" id="reviewError" role="alert"></div>
+    <p class="note">Published only after I confirm it&rsquo;s from a real person. Your email is never shown.</p>
+  </form>
+
+  <div class="success" id="reviewSuccess" role="status" aria-live="polite">
+    <div class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+    <h3>Thank you.</h3>
+    <p>Your review is with me. Once I&rsquo;ve confirmed it, it goes up on the page.</p>
+    <div class="again">
+      <button type="button" class="ghost" id="reviewAgain">
+        <svg aria-hidden="true"><use href="#i-close"/></svg> Close
+      </button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -928,7 +1156,7 @@ dialog[open]{animation:popIn .25s ease both}
       'EMAIL;TYPE=INTERNET:' + EMAIL,
       'URL:' + CARD_URL,
       'X-SOCIALPROFILE;type=linkedin:' + LINKEDIN,
-      'NOTE:AI/ML engineer — GenAI, RAG, MLOps.',
+      'NOTE:AI/ML engineer, founder of Sahfir Global, and Prestige Moments photo booth.',
       'END:VCARD'
     ].join('\r\n');
     var blob = new Blob([v], {type:'text/vcard;charset=utf-8'});
@@ -950,8 +1178,8 @@ dialog[open]{animation:popIn .25s ease both}
   $('#btnShare').addEventListener('click', function(){
     if (navigator.share) {
       navigator.share({
-        title: 'Shams Tabrez Syed — Lead AI/ML Engineer',
-        text: 'AI/ML engineer and founder of Sahfir Global.',
+        title: 'Shams Tabrez Syed — AI/ML Engineer & Founder',
+        text: 'AI/ML engineer, founder of Sahfir Global, and Prestige Moments photo booth.',
         url: CARD_URL
       }).catch(function(){});
       return;
@@ -975,6 +1203,8 @@ dialog[open]{animation:popIn .25s ease both}
   });
   $$('dialog').forEach(function(d){
     d.addEventListener('click', function(e){
+      // keyboard-activated clicks report 0,0 — don't treat them as backdrop taps
+      if (e.detail === 0) return;
       var r = d.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
     });
@@ -1190,6 +1420,116 @@ dialog[open]{animation:popIn .25s ease both}
   });
 
   if (location.search.indexOf('sent=1') > -1) showSuccess();
+
+  /* ---------- reviews ---------- */
+  var reviewDlg = $('#reviewDlg');
+  var reviewForm = $('#reviewForm');
+  var reviewSuccess = $('#reviewSuccess');
+  var reviewBtn = $('#reviewBtn');
+  var reviewLabel = $('#reviewLabel');
+  var reviewErr = $('#reviewError');
+  var ratingValue = $('#ratingValue');
+  var starEls = $$('#rateGroup .star');
+
+  function paintStars(v){
+    starEls.forEach(function(s){
+      var n = parseInt(s.getAttribute('data-v'), 10);
+      s.classList.toggle('on', n <= v);
+      s.setAttribute('aria-checked', String(n === v));
+      s.tabIndex = n === v ? 0 : -1;
+    });
+    ratingValue.value = String(v);
+  }
+  starEls.forEach(function(s){
+    s.addEventListener('click', function(){ paintStars(parseInt(s.getAttribute('data-v'), 10)); });
+    s.addEventListener('keydown', function(e){
+      var v = parseInt(s.getAttribute('data-v'), 10);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault(); v = Math.min(5, v + 1); paintStars(v); starEls[v - 1].focus();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault(); v = Math.max(1, v - 1); paintStars(v); starEls[v - 1].focus();
+      }
+    });
+  });
+  paintStars(5);
+
+  function rInvalid(id, bad){
+    var box = $('#rf-' + id);
+    if (box) box.classList.toggle('invalid', !!bad);
+  }
+
+  $('#btnReview').addEventListener('click', function(){
+    if (typeof reviewDlg.showModal === 'function') reviewDlg.showModal();
+    else reviewDlg.setAttribute('open', '');
+  });
+
+  reviewForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    reviewErr.classList.remove('show');
+
+    var n = $('#rname').value.trim();
+    var em = $('#remail').value.trim();
+    var tx = $('#rtext').value.trim();
+    var ok = true;
+
+    rInvalid('name', !n); if (!n) ok = false;
+    rInvalid('email', !validEmail(em)); if (!validEmail(em)) ok = false;
+    rInvalid('text', tx.length < 8); if (tx.length < 8) ok = false;
+
+    if (!ok) {
+      var bad = $('#reviewForm .field.invalid input, #reviewForm .field.invalid textarea');
+      if (bad) bad.focus();
+      reviewErr.textContent = 'Almost — check the highlighted fields.';
+      reviewErr.classList.add('bad', 'show');
+      return;
+    }
+
+    reviewBtn.disabled = true;
+    reviewLabel.textContent = 'Sending…';
+
+    var fd = new FormData(reviewForm);
+    fd.delete('redirect');
+    fetch(reviewForm.action, {
+      method: 'POST',
+      body: fd,
+      headers: { 'Accept': 'application/json' }
+    }).then(function(r){ return r.json(); }).then(function(data){
+      if (data && data.success) {
+        reviewForm.style.display = 'none';
+        reviewSuccess.classList.add('on');
+      } else {
+        throw new Error((data && data.message) || 'Submission failed');
+      }
+    }).catch(function(){
+      reviewBtn.disabled = false;
+      reviewLabel.textContent = 'Send review';
+      reviewErr.innerHTML = 'That didn\u2019t go through. Try again, or email me at ' +
+        '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
+      reviewErr.classList.add('bad', 'show');
+    });
+  });
+
+  ['rname', 'remail', 'rtext'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ rInvalid(id.slice(1), false); });
+  });
+
+  $('#reviewAgain').addEventListener('click', function(){ reviewDlg.close(); });
+
+  // reset whether closed with the X, Esc, or the button after sending
+  reviewDlg.addEventListener('close', function(){
+    setTimeout(function(){
+      reviewSuccess.classList.remove('on');
+      reviewForm.style.display = '';
+      reviewForm.reset();
+      paintStars(5);
+      $$('#reviewForm .field').forEach(function(f){ f.classList.remove('invalid'); });
+      reviewErr.classList.remove('show');
+      reviewBtn.disabled = false;
+      reviewLabel.textContent = 'Send review';
+    }, 220);
+  });
 
   /* ---------- done ---------- */
 })();
