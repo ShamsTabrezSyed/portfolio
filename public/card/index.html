@@ -447,6 +447,56 @@ footer{
 .boot-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--cyan),var(--violet));animation:bootBar 1.25s cubic-bezier(.4,0,.2,1) both}
 @keyframes bootBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
+/* ============ scan gate ============ */
+.gate[hidden]{display:none !important}
+.gate{padding:28px 0 10px}
+.gate-kicker{
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e7c98a;
+}
+.gate-kicker::before{content:'';width:22px;height:1px;background:#e7c98a}
+.gate-title{
+  margin:0;font-size:clamp(2.2rem,9vw,4rem);line-height:.96;letter-spacing:-.045em;
+  font-weight:600;max-width:8ch;text-wrap:balance;
+}
+.gate-title .soft{color:#9aa7bc}
+.gate-lede{margin:18px 0 0;max-width:38ch;color:var(--muted);font-size:1rem;line-height:1.75}
+.gate-rule{height:1px;background:rgba(255,255,255,.12);margin:28px 0 0}
+.gate-actions{display:flex;flex-direction:column}
+.gate-choice{
+  position:relative;display:flex;align-items:flex-start;gap:16px;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  text-align:left;color:var(--ink);background:transparent;border-left:0;border-right:0;border-top:0;
+  width:100%;cursor:pointer;
+  transition:color .2s;
+}
+.gate-choice:hover{color:#fff}
+.gate-num{
+  flex:0 0 auto;width:28px;padding-top:4px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#caa862;
+}
+.gate-choice-body{min-width:0;flex:1}
+.gate-choice-name{
+  display:block;font-size:1.2rem;line-height:1.15;letter-spacing:-.02em;font-weight:500;
+}
+.gate-choice-desc{display:block;margin-top:6px;font-size:.86rem;line-height:1.65;color:var(--muted)}
+.gate-arrow{
+  flex:0 0 auto;width:38px;height:38px;margin-top:2px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);color:#d7e0ee;
+  transition:transform .2s, border-color .2s, background-color .2s, color .2s;
+}
+.gate-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gate-choice:hover .gate-arrow{transform:translate(2px,-2px);border-color:rgba(242,195,106,.55);color:#f2c46d;background:rgba(242,195,106,.06)}
+.gate-choice.primary .gate-choice-name{color:#f3e4c1}
+.gate-choice.primary .gate-arrow{border-color:rgba(242,195,106,.4);color:#f2c46d}
+.gate-foot{
+  margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.gate-note{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.gate-loc{margin:0;font-size:12px;color:#9aa7bc}
+body.qr-gate .topbar{margin-bottom:6px}
+@media (min-width:720px){.gate{padding:54px 0 18px}.gate-lede{max-width:46ch;font-size:1.05rem}.gate-choice{padding:24px 0}.gate-choice-name{font-size:1.45rem}}
+
 /* ============ reviews ============ */
 .reviews{padding:44px 0 4px}
 .review-cta{
@@ -643,8 +693,38 @@ dialog[open]{animation:popIn .25s ease both}
       </div>
     </header>
 
+    <!-- scan gate (shown when opened from QR) -->
+    <section class="gate" id="scanGate" aria-label="Welcome" hidden>
+      <p class="gate-kicker">Prestige Moments</p>
+      <h2 class="gate-title">Book the booth.<br><span class="soft">Or meet the builder.</span></h2>
+      <p class="gate-lede">Photo booth for weddings, corporate nights, and celebrations across Texas. Or step into my profile and work.</p>
+      <div class="gate-rule" aria-hidden="true"></div>
+      <div class="gate-actions">
+        <a class="gate-choice primary" href="book/">
+          <span class="gate-num" aria-hidden="true">01</span>
+          <span class="gate-choice-body">
+            <span class="gate-choice-name">Book the photo booth</span>
+            <span class="gate-choice-desc">Check availability and request your date.</span>
+          </span>
+          <span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </a>
+        <button type="button" class="gate-choice" id="btnViewProfile">
+          <span class="gate-num" aria-hidden="true">02</span>
+          <span class="gate-choice-body">
+            <span class="gate-choice-name">View my profile</span>
+            <span class="gate-choice-desc">AI/ML engineer, founder, and the work behind it.</span>
+          </span>
+          <span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+        </button>
+      </div>
+      <div class="gate-foot">
+        <p class="gate-note">Dallas, Texas</p>
+        <p class="gate-loc">By Shams Tabrez Syed</p>
+      </div>
+    </section>
+
     <!-- hero -->
-    <section class="hero">
+    <section class="hero" id="profileHero">
       <div class="portrait">
         <div class="orbit" aria-hidden="true"></div>
         <div class="scanline" aria-hidden="true"></div>
@@ -738,12 +818,12 @@ dialog[open]{animation:popIn .25s ease both}
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
 
-        <a class="link-card" href="#work" data-tilt data-reveal data-intent-link="booth"
+        <a class="link-card" href="book/" data-tilt data-reveal
            style="--accent:#fbbf24;--soft:rgba(251,191,36,.2);--edge:rgba(251,191,36,.4);--d:40ms">
           <div class="icon-tile"><svg class="line" aria-hidden="true"><use href="#i-camera"/></svg></div>
           <div class="link-body">
             <b>Prestige Moments <span class="badge">Photo booth</span></b>
-            <span>Weddings, corporate &amp; celebrations — check a date</span>
+            <span>Weddings, corporate &amp; celebrations — book a date</span>
           </div>
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
@@ -977,7 +1057,7 @@ dialog[open]{animation:popIn .25s ease both}
   </button>
   <p class="eyebrow" id="qrTitle" style="margin-bottom:12px">Scan this card</p>
   <div class="qr-box"><img src="qr/card-qr.png" alt="QR code linking to this page" width="1029" height="1029" loading="lazy"></div>
-  <p class="qr-url">shamstabrezsyed.github.io/portfolio/card/</p>
+  <p class="qr-url">shamstabrezsyed.github.io/portfolio/card/?view=qr</p>
   <div class="qr-actions">
     <a href="qr/card-qr.png" download="shams-card-qr.png">
       <svg aria-hidden="true"><use href="#i-download"/></svg> PNG
@@ -1101,6 +1181,26 @@ dialog[open]{animation:popIn .25s ease both}
     toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2400);
   }
 
+  /* ---------- scan gate (QR lands here) ---------- */
+  var params = new URLSearchParams(location.search);
+  var fromQr = params.get('view') === 'qr';
+  var gate = $('#scanGate');
+  var gateBtn = $('#btnViewProfile');
+  function showProfile(push){
+    if (gate) gate.hidden = true;
+    document.body.classList.remove('qr-gate');
+    if (push) {
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
+    }
+  }
+  if (gate && fromQr) {
+    gate.hidden = false;
+    document.body.classList.add('qr-gate');
+    if (gateBtn) gateBtn.addEventListener('click', function(){ showProfile(true); });
+  } else if (gate) {
+    gate.hidden = true;
+  }
+
   /* ---------- boot ---------- */
   var boot = $('#boot');
   var seen = false;
@@ -1110,8 +1210,9 @@ dialog[open]{animation:popIn .25s ease both}
     document.body.classList.remove('booting');
   } else {
     var bootText = $('#bootText');
+    if (fromQr) bootText.textContent = 'Welcome';
     setTimeout(function(){
-      bootText.textContent = 'Scan verified';
+      bootText.textContent = fromQr ? 'Choose an option' : 'Scan verified';
       bootText.classList.add('ok');
     }, 780);
     var closeBoot = function(){
