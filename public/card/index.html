@@ -450,6 +450,8 @@ footer{
 /* ============ scan gate ============ */
 .gate[hidden]{display:none !important}
 .gate{padding:28px 0 10px}
+body.gate-open #profileView{display:none !important}
+body.gate-open .topbar .top-right{opacity:.55}
 .gate-kicker{
   display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
   font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e7c98a;
@@ -722,7 +724,20 @@ dialog[open]{animation:popIn .25s ease both}
         <p class="gate-loc">By Shams Tabrez Syed</p>
       </div>
     </section>
+    <script>
+      (function(){
+        try {
+          if (new URLSearchParams(location.search).get('view') === 'qr') {
+            document.body.classList.add('gate-open');
+            document.body.classList.add('qr-gate');
+            var g = document.getElementById('scanGate');
+            if (g) g.hidden = false;
+          }
+        } catch(e) {}
+      })();
+    </script>
 
+    <div id="profileView">
     <!-- hero -->
     <section class="hero" id="profileHero">
       <div class="portrait">
@@ -1016,6 +1031,7 @@ dialog[open]{animation:popIn .25s ease both}
         <span class="foot-mono">© 2026</span>
       </div>
     </footer>
+    </div>
 
   </div>
 </main>
@@ -1186,19 +1202,33 @@ dialog[open]{animation:popIn .25s ease both}
   var fromQr = params.get('view') === 'qr';
   var gate = $('#scanGate');
   var gateBtn = $('#btnViewProfile');
-  function showProfile(push){
-    if (gate) gate.hidden = true;
-    document.body.classList.remove('qr-gate');
-    if (push) {
-      try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){}
-    }
-  }
-  if (gate && fromQr) {
-    gate.hidden = false;
+  var profileView = $('#profileView');
+
+  function showGate(){
+    if (gate) gate.hidden = false;
+    document.body.classList.add('gate-open');
     document.body.classList.add('qr-gate');
+    window.scrollTo(0, 0);
+  }
+  function showProfile(pushClean){
+    if (gate) gate.hidden = true;
+    document.body.classList.remove('gate-open');
+    document.body.classList.remove('qr-gate');
+    if (pushClean) {
+      try { history.pushState({cardView:'profile'}, '', location.pathname + location.hash); } catch(e){}
+    }
+    window.scrollTo(0, 0);
+  }
+  function syncFromLocation(){
+    var p = new URLSearchParams(location.search);
+    if (p.get('view') === 'qr') showGate();
+    else showProfile(false);
+  }
+
+  if (gate) {
+    syncFromLocation();
     if (gateBtn) gateBtn.addEventListener('click', function(){ showProfile(true); });
-  } else if (gate) {
-    gate.hidden = true;
+    window.addEventListener('popstate', syncFromLocation);
   }
 
   /* ---------- boot ---------- */
