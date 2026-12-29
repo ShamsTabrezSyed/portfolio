@@ -23,7 +23,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -210,6 +210,8 @@ h1 .dot{color:var(--cyan)}
 .role-line b{color:#dfe9f7;font-weight:500}
 .role-line a{color:#dfe9f7;border-bottom:1px solid rgba(96,165,250,.35);padding-bottom:1px;transition:color .2s,border-color .2s}
 .role-line a:hover{color:#8fd8ff;border-color:rgba(96,165,250,.8)}
+.role-line a.ren-role{border-bottom-color:rgba(232,201,122,.42)}
+.role-line a.ren-role:hover{color:#f3dfa2;border-bottom-color:rgba(232,201,122,.9)}
 .pitch{
   color:#b9c4d6;font-size:.98rem;margin:0 auto 22px;max-width:44ch;text-wrap:pretty;
 }
@@ -296,6 +298,27 @@ h1 .dot{color:var(--cyan)}
 }
 .icon-tile svg{width:20px;height:20px;fill:currentColor}
 .icon-tile svg.line{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.link-card.ren-card{
+  border-color:rgba(232,201,122,.28);
+  background:linear-gradient(145deg,rgba(247,247,238,.075),rgba(232,201,122,.04) 52%,rgba(11,10,8,.45));
+}
+.link-card.ren-card::before{
+  content:'';position:absolute;inset:5px;border:1px dashed rgba(247,247,238,.12);
+  border-radius:13px;pointer-events:none;
+}
+.ren-thumb{
+  flex:0 0 48px;width:48px;height:48px;border-radius:6px;overflow:hidden;position:relative;
+  border:1px solid rgba(232,201,122,.45);background:#12100c;
+  box-shadow:0 8px 20px -10px rgba(0,0,0,.85);
+}
+.ren-thumb img{width:100%;height:100%;object-fit:cover;filter:contrast(1.06) brightness(.94)}
+.ren-serif{display:inline;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.12em;color:#eed799;letter-spacing:0}
+.ren-card .link-body b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px}
+.link-body .badge.ren-badge{
+  display:inline-block;margin:0;
+  color:#f7f7ee;border-color:rgba(232,201,122,.42);
+  background:rgba(232,201,122,.14);border-radius:3px;
+}
 .link-body{min-width:0;flex:1}
 .link-body b{display:block;font-size:.96rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
 .link-body span{display:block;font-size:.79rem;color:var(--faint);line-height:1.45;margin-top:2px}
@@ -449,33 +472,58 @@ footer{
 
 /* ============ scan gate ============ */
 .gate[hidden]{display:none !important}
-.gate{padding:28px 0 10px}
+.gate{padding:20px 0 14px}
 body.gate-open #profileView{display:none !important}
 body.gate-open .topbar .top-right{opacity:.55}
+.gate-frame{
+  position:relative;
+  border:1px solid rgba(247,247,238,.28);
+  background:linear-gradient(180deg,rgba(15,14,11,.82),rgba(9,9,12,.9));
+  padding:22px 20px 20px;
+  box-shadow:0 32px 80px -30px #000;
+}
+.gate-frame::before{
+  content:'';position:absolute;inset:5px;
+  border:1px dashed rgba(247,247,238,.11);pointer-events:none;
+}
+.gate-art{
+  position:relative;height:148px;margin-bottom:20px;overflow:hidden;
+  border:1px solid rgba(232,201,122,.28);background:#0b0a08;
+}
+.gate-art img{width:100%;height:100%;object-fit:cover;object-position:center 36%;filter:brightness(.88) contrast(1.05)}
+.gate-art::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,10,8,.12) 0%,rgba(11,10,8,.72) 100%);
+}
+.gate-art-cap{
+  position:absolute;left:12px;bottom:10px;z-index:1;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#f3dfa2;
+}
 .gate-kicker{
-  display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;
+  display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;
   font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#e7c98a;
 }
 .gate-kicker::before{content:'';width:22px;height:1px;background:#e7c98a}
 .gate-title{
-  margin:0;font-size:clamp(2.2rem,9vw,4rem);line-height:.96;letter-spacing:-.045em;
-  font-weight:600;max-width:8ch;text-wrap:balance;
+  margin:0;font-size:clamp(2.2rem,9vw,3.85rem);line-height:.95;letter-spacing:-.04em;
+  font-weight:600;max-width:11ch;text-wrap:balance;color:#f7f7ee;
 }
+.gate-title .ren-it{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#eed799;letter-spacing:-.02em}
 .gate-title .soft{color:#9aa7bc}
-.gate-lede{margin:18px 0 0;max-width:38ch;color:var(--muted);font-size:1rem;line-height:1.75}
-.gate-rule{height:1px;background:rgba(255,255,255,.12);margin:28px 0 0}
+.gate-lede{margin:16px 0 0;max-width:40ch;color:var(--muted);font-size:.98rem;line-height:1.72}
+.gate-rule{height:1px;background:rgba(247,247,238,.14);margin:24px 0 0}
 .gate-actions{display:flex;flex-direction:column}
 .gate-choice{
   position:relative;display:flex;align-items:flex-start;gap:16px;
-  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  padding:20px 0;border-bottom:1px solid rgba(247,247,238,.13);
   text-align:left;color:var(--ink);background:transparent;border-left:0;border-right:0;border-top:0;
   width:100%;cursor:pointer;
   transition:color .2s;
 }
 .gate-choice:hover{color:#fff}
 .gate-num{
-  flex:0 0 auto;width:28px;padding-top:4px;
-  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#caa862;
+  flex:0 0 auto;width:28px;padding-top:3px;
+  font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:16px;letter-spacing:.06em;color:#e8c97a;
 }
 .gate-choice-body{min-width:0;flex:1}
 .gate-choice-name{
@@ -497,7 +545,7 @@ body.gate-open .topbar .top-right{opacity:.55}
 .gate-note{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .gate-loc{margin:0;font-size:12px;color:#9aa7bc}
 body.qr-gate .topbar{margin-bottom:6px}
-@media (min-width:720px){.gate{padding:54px 0 18px}.gate-lede{max-width:46ch;font-size:1.05rem}.gate-choice{padding:24px 0}.gate-choice-name{font-size:1.45rem}}
+@media (min-width:720px){.gate{padding:36px 0 18px}.gate-frame{padding:30px 30px 24px}.gate-art{height:190px}.gate-lede{max-width:46ch;font-size:1.03rem}.gate-choice{padding:22px 0}.gate-choice-name{font-size:1.45rem}}
 
 /* ============ reviews ============ */
 .reviews{padding:44px 0 4px}
@@ -697,31 +745,37 @@ dialog[open]{animation:popIn .25s ease both}
 
     <!-- scan gate (shown when opened from QR) -->
     <section class="gate" id="scanGate" aria-label="Welcome" hidden>
-      <p class="gate-kicker">Prestige Moments</p>
-      <h2 class="gate-title">Book the booth.<br><span class="soft">Or meet the builder.</span></h2>
-      <p class="gate-lede">Photo booth for weddings, corporate nights, and celebrations across Texas. Or step into my profile and work.</p>
-      <div class="gate-rule" aria-hidden="true"></div>
-      <div class="gate-actions">
-        <a class="gate-choice primary" href="book/">
-          <span class="gate-num" aria-hidden="true">01</span>
-          <span class="gate-choice-body">
-            <span class="gate-choice-name">Book the photo booth</span>
-            <span class="gate-choice-desc">Check availability and request your date.</span>
-          </span>
-          <span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
-        </a>
-        <button type="button" class="gate-choice" id="btnViewProfile">
-          <span class="gate-num" aria-hidden="true">02</span>
-          <span class="gate-choice-body">
-            <span class="gate-choice-name">View my profile</span>
-            <span class="gate-choice-desc">AI/ML engineer, founder, and the work behind it.</span>
-          </span>
-          <span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
-        </button>
-      </div>
-      <div class="gate-foot">
-        <p class="gate-note">Dallas, Texas</p>
-        <p class="gate-loc">By Shams Tabrez Syed</p>
+      <div class="gate-frame">
+        <div class="gate-art">
+          <img src="book/assets/hero-renaissance-gala.jpg" alt="Prestige Moments Renaissance Gala photo booth preview" loading="eager" decoding="async">
+          <span class="gate-art-cap">Prestige Moments &middot; The Photo Booth</span>
+        </div>
+        <p class="gate-kicker">Dallas &amp; Texas</p>
+        <h2 class="gate-title">Book <span class="ren-it">the booth.</span><br><span class="soft">Or meet the builder.</span></h2>
+        <p class="gate-lede">Photo booth for weddings, corporate nights, and celebrations across Texas. Or step into my profile and work.</p>
+        <div class="gate-rule" aria-hidden="true"></div>
+        <div class="gate-actions">
+          <a class="gate-choice primary" href="book/">
+            <span class="gate-num" aria-hidden="true">I</span>
+            <span class="gate-choice-body">
+              <span class="gate-choice-name">Book the photo booth</span>
+              <span class="gate-choice-desc">Explore the experience, booth specs, and request your date.</span>
+            </span>
+            <span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+          </a>
+          <button type="button" class="gate-choice" id="btnViewProfile">
+            <span class="gate-num" aria-hidden="true">II</span>
+            <span class="gate-choice-body">
+              <span class="gate-choice-name">View my profile</span>
+              <span class="gate-choice-desc">AI/ML engineer, founder, and the work behind it.</span>
+            </span>
+            <span class="gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+          </button>
+        </div>
+        <div class="gate-foot">
+          <p class="gate-note">Dallas, Texas</p>
+          <p class="gate-loc">By Shams Tabrez Syed</p>
+        </div>
       </div>
     </section>
     <script>
@@ -753,8 +807,7 @@ dialog[open]{animation:popIn .25s ease both}
       <div class="roles">
         <span class="role-line" style="--c:#22d3ee"><i aria-hidden="true"></i><b>Lead AI/ML Engineer</b></span>
         <span class="role-line" style="--c:#60a5fa"><i aria-hidden="true"></i><a href="https://www.sahfirsolutions.com" target="_blank" rel="noopener">Founder, Sahfir Global</a></span>
-        <!-- Prestige Moments: swap this span for <a href="..."> once the site or Instagram is live -->
-        <span class="role-line" style="--c:#fbbf24"><i aria-hidden="true"></i>Prestige Moments &middot; Photo Booth</span>
+        <span class="role-line" style="--c:#e8c97a"><i aria-hidden="true"></i><a class="ren-role" href="book/">Prestige Moments &middot; Photo Booth</a></span>
       </div>
 
       <div class="pitch">
@@ -833,12 +886,14 @@ dialog[open]{animation:popIn .25s ease both}
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
 
-        <a class="link-card" href="book/" data-tilt data-reveal
-           style="--accent:#fbbf24;--soft:rgba(251,191,36,.2);--edge:rgba(251,191,36,.4);--d:40ms">
-          <div class="icon-tile"><svg class="line" aria-hidden="true"><use href="#i-camera"/></svg></div>
+        <a class="link-card ren-card" href="book/" data-tilt data-reveal
+           style="--accent:#e8c97a;--soft:rgba(232,201,122,.22);--edge:rgba(232,201,122,.48);--d:40ms">
+          <div class="ren-thumb" aria-hidden="true">
+            <img src="book/assets/hero-renaissance-gala.jpg" alt="" loading="lazy" decoding="async">
+          </div>
           <div class="link-body">
-            <b>Prestige Moments <span class="badge">Photo booth</span></b>
-            <span>Weddings, corporate &amp; celebrations — book a date</span>
+            <b>Prestige <em class="ren-serif">Moments</em> <span class="badge ren-badge">Photo booth</span></b>
+            <span>Weddings, corporate &amp; celebrations &mdash; explore &amp; book your date</span>
           </div>
           <div class="arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
         </a>
