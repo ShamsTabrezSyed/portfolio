@@ -567,6 +567,10 @@ html[data-nav-theme="light"] .bar-pill:hover{
   0%,100%{opacity:.45;transform:translateY(0)}
   50%{opacity:1;transform:translateY(4px)}
 }
+@keyframes heroPortalEnter{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
 @media(max-width:767px){
   .hero{
     flex-direction:column;
@@ -584,12 +588,18 @@ html[data-nav-theme="light"] .bar-pill:hover{
   }
   .hero-frame{
     min-height:0;
-    width:100%;
+    width:min(100%, 440px);
+    margin-inline:auto;
     padding:18px 18px 16px;
     background:rgba(11,10,8,.62);
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
     border-color:rgba(247,247,238,.42);
+  }
+  .hero-frame .hf-top,
+  .hero-frame .hf-index,
+  .hero-frame .hf-bottom{
+    animation:heroPortalEnter .7s cubic-bezier(.22,1,.36,1);
   }
   .hf-eyebrow{margin-bottom:8px;font-size:9.5px}
   .hf-wordmark{font-size:1.85rem}
@@ -2582,6 +2592,8 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
     mm.add('(min-width: 768px)', function(){
       var heroImg = document.querySelector('#heroArt img');
       var heroFrame = $('heroFrame');
+      if (heroFrame) gsap.set(heroFrame, { clearProps: 'opacity,transform,scale,x,y' });
+
       var heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#top',
@@ -2589,11 +2601,42 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
           end: '+=72%',
           pin: true,
           scrub: 0.55,
-          anticipatePin: 1
+          anticipatePin: 1,
+          invalidateOnRefresh: true
         }
       });
-      if (heroImg) heroTl.to(heroImg, { scale: 1.1, yPercent: 6, ease: 'none' }, 0);
-      if (heroFrame) heroTl.to(heroFrame, { scale: 1.05, yPercent: -10, opacity: 0.14, ease: 'power1.in' }, 0);
+      if (heroImg) {
+        heroTl.fromTo(heroImg,
+          { scale: 1, yPercent: 0 },
+          { scale: 1.1, yPercent: 6, ease: 'none' },
+          0
+        );
+      }
+      if (heroFrame) {
+        heroTl.fromTo(heroFrame,
+          { scale: 1, yPercent: 0, opacity: 1 },
+          { scale: 1.05, yPercent: -10, opacity: 0.14, ease: 'power1.in' },
+          0
+        );
+      }
+
+      /* Codex Da Vinci Banner subtle parallax */
+      var codexImg = $('codexImg');
+      if (codexImg) {
+        gsap.fromTo(codexImg,
+          { yPercent: -4 },
+          {
+            yPercent: 6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.codex-intro',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      }
 
       /* Pinned Horizontal Proof Track Scrub */
       var track = $('proofTrack');
@@ -2618,31 +2661,38 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
           });
         }
       }
+
+      /* Desktop Editorial reveal choreography across chapters */
+      gsap.utils.toArray('[data-ed-reveal]').forEach(function(el){
+        gsap.fromTo(el,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      });
     });
 
-    /* Mobile (<768px): Full Cinematic Choreography — Opening Reveal, Pinned Hero Portal, Scrubbed Codex & Pinned Horizontal Filmstrip */
+    /* Mobile (<768px): Full Cinematic Choreography — Pinned Curtain Overlap Hero, Scrubbed Codex & Pinned Horizontal Filmstrip */
     mm.add('(max-width: 767px)', function(){
       var heroArtEl = $('heroArt');
       var heroFrame = $('heroFrame');
       var heroCue = $('heroScrollCue');
       var dvOverlay = document.querySelector('.davinci-overlay');
 
-      /* 1. Immediate theatrical opening entrance on load */
-      var introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      if (heroArtEl) introTl.from(heroArtEl, { scale: 1.14, opacity: 0.35, duration: 1.2 }, 0);
-      if (dvOverlay) introTl.from(dvOverlay, { scale: 0.88, opacity: 0, duration: 1.1 }, 0.1);
-      if (heroFrame) {
-        introTl.from(heroFrame, { y: 26, opacity: 0, scale: 0.97, duration: 0.85 }, 0.18);
-        introTl.from('#heroFrame .hf-eyebrow, #heroFrame .hf-wordmark, #heroFrame .hf-headline, #heroFrame .hf-lede, #heroFrame .hf-row, #heroFrame .hf-bottom', {
-          y: 14,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.055,
-          clearProps: 'transform,opacity'
-        }, 0.3);
-      }
+      /* Ensure heroFrame starts at full visibility even after viewport resize */
+      if (heroFrame) gsap.set(heroFrame, { clearProps: 'opacity,transform,scale,x,y' });
 
-      /* 2. Pinned Mobile Hero Portal Zoom & Curtain Transition */
+      /* 1. Pinned Mobile Hero Portal Zoom & Transition (previous animation preserved, opacity-0 glitch fixed via explicit fromTo) */
       var mobHeroTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#top',
@@ -2650,15 +2700,40 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
           end: '+=64%',
           pin: true,
           scrub: 0.4,
-          anticipatePin: 1
+          anticipatePin: 1,
+          invalidateOnRefresh: true
         }
       });
-      if (heroArtEl) mobHeroTl.to(heroArtEl, { scale: 1.18, yPercent: 7, ease: 'none' }, 0);
-      if (dvOverlay) mobHeroTl.to(dvOverlay, { scale: 1.16, rotation: 18, ease: 'none' }, 0);
-      if (heroCue) mobHeroTl.to(heroCue, { opacity: 0, y: -10, duration: 0.25, ease: 'none' }, 0);
-      if (heroFrame) mobHeroTl.to(heroFrame, { scale: 1.07, yPercent: -13, opacity: 0.06, ease: 'power1.in' }, 0);
+      if (heroArtEl) {
+        mobHeroTl.fromTo(heroArtEl,
+          { scale: 1, yPercent: 0 },
+          { scale: 1.18, yPercent: 7, ease: 'none' },
+          0
+        );
+      }
+      if (dvOverlay) {
+        mobHeroTl.fromTo(dvOverlay,
+          { scale: 1, rotation: 0 },
+          { scale: 1.16, rotation: 18, ease: 'none' },
+          0
+        );
+      }
+      if (heroCue) {
+        mobHeroTl.fromTo(heroCue,
+          { opacity: 1, y: 0 },
+          { opacity: 0, y: -10, duration: 0.25, ease: 'none' },
+          0
+        );
+      }
+      if (heroFrame) {
+        mobHeroTl.fromTo(heroFrame,
+          { scale: 1, yPercent: 0, opacity: 1 },
+          { scale: 1.07, yPercent: -13, opacity: 0.06, ease: 'power1.in' },
+          0
+        );
+      }
 
-      /* 3. Scrubbed Da Vinci Camera-Obscura Machine Inspection */
+      /* 2. Scrubbed Da Vinci Camera-Obscura Machine Inspection */
       var mobCodex = $('codexImg');
       if (mobCodex) {
         gsap.fromTo(mobCodex,
@@ -2677,7 +2752,7 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
         );
       }
 
-      /* 4. Pinned Horizontal Scroll-Scrubbed Archival Proof Filmstrip on Mobile */
+      /* 3. Pinned Horizontal Scroll-Scrubbed Archival Proof Filmstrip on Mobile */
       var track = $('proofTrack');
       var viewport = $('proofViewport');
       var meterFill = $('proofMeterFill');
@@ -2755,13 +2830,14 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
         }
       }
 
-      /* 5. Scrubbed card depth & counter-parallax on Experience cards */
+      /* 4. Scrubbed card depth on Experience cards (deduplicated from data-ed-reveal) */
       gsap.utils.toArray('.split-feature, .ed-card').forEach(function(card){
         gsap.fromTo(card,
-          { scale: 0.94, y: 26 },
+          { scale: 0.94, y: 26, opacity: 1 },
           {
             scale: 1,
             y: 0,
+            opacity: 1,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: card,
@@ -2773,19 +2849,39 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
         );
       });
 
+      /* 5. Section intros & callouts clean entrance on mobile */
+      gsap.utils.toArray('.codex-copy, .section-intro, .editorial-callout, .book-aside').forEach(function(el){
+        gsap.fromTo(el,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      });
+
       /* 6. Self-drawing architectural hairlines on What's Included specs */
       gsap.utils.toArray('.spec-item').forEach(function(item){
         gsap.fromTo(item,
-          { '--rule-scale': 0, x: -12, opacity: 0.25 },
+          { '--rule-scale': 0, x: -12, opacity: 0 },
           {
             '--rule-scale': 1,
             x: 0,
             opacity: 1,
             duration: 0.55,
             ease: 'power2.out',
+            clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: item,
-              start: 'top 88%',
+              start: 'top 90%',
               toggleActions: 'play none none none'
             }
           }
@@ -2800,42 +2896,6 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
           end: 'bottom 38%',
           toggleClass: 'is-lit'
         });
-      });
-    });
-
-    /* Codex Da Vinci Banner subtle parallax on Desktop */
-    mm.add('(min-width: 768px)', function(){
-      var codexImg = $('codexImg');
-      if (codexImg) {
-        gsap.fromTo(codexImg,
-          { yPercent: -4 },
-          {
-            yPercent: 6,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.codex-intro',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true
-            }
-          }
-        );
-      }
-    });
-
-    /* Editorial reveal choreography across chapters */
-    gsap.utils.toArray('[data-ed-reveal]').forEach(function(el){
-      gsap.from(el, {
-        y: 24,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          toggleActions: 'play none none none'
-        }
       });
     });
 
