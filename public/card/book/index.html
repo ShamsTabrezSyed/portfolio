@@ -257,10 +257,22 @@ html[data-nav-theme="light"] .bar-pill:hover{
   gap:18px;
   padding:10px 16px;
   background:rgba(247,247,238,.95);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--grey-light);
   position:sticky;
   top:50px;
   z-index:55;
+}
+.mobile-chap-progress{
+  position:absolute;
+  left:0;bottom:0;
+  height:2px;
+  width:100%;
+  background:var(--dark);
+  transform-origin:0 50%;
+  transform:scaleX(0);
+  pointer-events:none;
 }
 .mobile-chap-strip::-webkit-scrollbar{display:none}
 @media(min-width:860px){.mobile-chap-strip{display:none}}
@@ -541,6 +553,72 @@ html[data-nav-theme="light"] .bar-pill:hover{
   line-height:1.5;
   text-align:right;
 }
+.hero-scroll-cue{
+  display:none;
+}
+
+/* Mobile Cinematic Hero Stage (<768px): open upper chiaroscuro gallery pan + glowing candle embers + compact portal frame */
+@keyframes mobileGalaPan{
+  0%{object-position:14% 34%;transform:scale(1.05)}
+  50%{object-position:86% 34%;transform:scale(1.1)}
+  100%{object-position:14% 34%;transform:scale(1.05)}
+}
+@keyframes cuePulse{
+  0%,100%{opacity:.45;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(4px)}
+}
+@media(max-width:767px){
+  .hero{
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:58px 14px 18px;
+    min-height:100svh;
+  }
+  .hero-art img{
+    filter:brightness(.97) contrast(1.08) saturate(1.06);
+    animation:mobileGalaPan 20s ease-in-out infinite;
+  }
+  .hero-art::after{
+    background:
+      linear-gradient(180deg, rgba(11,10,8,.34) 0%, rgba(11,10,8,.04) 24%, rgba(11,10,8,.18) 44%, rgba(11,10,8,.82) 66%, rgba(11,10,8,.95) 100%);
+  }
+  .hero-frame{
+    min-height:0;
+    width:100%;
+    padding:18px 18px 16px;
+    background:rgba(11,10,8,.62);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-color:rgba(247,247,238,.42);
+  }
+  .hf-eyebrow{margin-bottom:8px;font-size:9.5px}
+  .hf-wordmark{font-size:1.85rem}
+  .hf-headline{margin-top:10px;font-size:2.15rem}
+  .hf-lede{margin-top:9px;font-size:12.8px;line-height:1.52}
+  .hf-index{margin-top:14px;padding-top:12px;gap:5px}
+  .hf-row{font-size:15px;padding:2px 0}
+  .hf-bottom{margin-top:14px;padding-top:12px}
+  .hero-scroll-cue{
+    position:relative;
+    z-index:3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:10px;
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    animation:cuePulse 2.2s ease-in-out infinite;
+  }
+  .hero-scroll-cue i{
+    width:18px;
+    height:1px;
+    background:rgba(232,201,122,.55);
+  }
+}
 
 /* ==========================================================================
    WARM PARCHMENT SURFACE — #developer Editorial Architecture
@@ -603,9 +681,30 @@ html[data-nav-theme="light"] .bar-pill:hover{
     linear-gradient(180deg, rgba(247,247,238,.15) 0%, rgba(247,247,238,0) 48%, rgba(247,247,238,.98) 98%);
 }
 @media(max-width:767px){
-  .codex-art img{object-position:76% top;opacity:.45}
+  .codex-banner{
+    min-height:0;
+    padding:0 14px 36px;
+    justify-content:flex-start;
+  }
+  .codex-art{
+    position:relative;
+    inset:auto;
+    height:236px;
+    margin:0 -14px 14px;
+    overflow:hidden;
+    border-bottom:1px solid rgba(41,41,25,.08);
+  }
+  .codex-art img{
+    width:116%;
+    max-width:none;
+    height:100%;
+    object-fit:cover;
+    object-position:94% 46%;
+    opacity:1;
+  }
   .codex-art::after{
-    background:linear-gradient(180deg, rgba(247,247,238,.45) 0%, rgba(247,247,238,.86) 55%, rgba(247,247,238,1) 100%);
+    background:
+      linear-gradient(180deg, rgba(247,247,238,.04) 0%, rgba(247,247,238,0) 64%, rgba(247,247,238,.96) 100%);
   }
 }
 
@@ -722,31 +821,99 @@ html[data-nav-theme="light"] .bar-pill:hover{
   width:100%;
 }
 .proof-track{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:24px;
-}
-@media(min-width:560px) and (max-width:767px){
-  .proof-track{grid-template-columns:repeat(2, minmax(0,1fr))}
+  display:flex;
+  gap:16px;
+  width:max-content;
+  will-change:transform;
 }
 @media(min-width:768px){
   .proof-track{
-    display:flex;
     gap:24px;
-    width:max-content;
-    will-change:transform;
   }
 }
 
 .proof-card{
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:12px;
   min-width:0;
+  width:min(80vw, 316px);
+  flex:0 0 auto;
 }
 @media(min-width:768px){
-  .proof-card{width:clamp(340px, 34vw, 460px);flex:0 0 auto}
+  .proof-card{gap:14px;width:clamp(340px, 34vw, 460px);flex:0 0 auto}
   .proof-card--wide{width:clamp(420px, 44vw, 580px)}
+}
+
+/* Mobile Filmstrip Scrub Progress Meter */
+.proof-meter{
+  margin-top:20px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+@media(min-width:768px){
+  .proof-meter{display:none}
+}
+.proof-meter-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--grey-dark);
+}
+.proof-meter-hint{color:var(--grey-mid)}
+.proof-meter-bar{
+  width:100%;
+  height:2px;
+  background:var(--grey-light);
+  overflow:hidden;
+  position:relative;
+}
+.proof-meter-fill{
+  display:block;
+  width:100%;
+  height:100%;
+  background:var(--dark);
+  transform-origin:0 50%;
+  transform:scaleX(.25);
+}
+
+@media(max-width:767px){
+  .proof-section{padding:26px 0 24px}
+  .proof-header{margin-bottom:16px;gap:8px}
+  .proof-sub{font-size:13px;line-height:1.42}
+  .blueprint-stage{
+    height:clamp(256px, 38svh, 336px);
+    padding:16px;
+  }
+  .proof-caption{max-width:96%}
+  .proof-caption h3{font-size:14.5px}
+  .proof-caption p{font-size:13px;line-height:1.38}
+  .spec-item{
+    position:relative;
+    padding-top:16px;
+  }
+  .spec-item::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:1px;
+    background:var(--grey-light);
+    transform-origin:0 50%;
+    transform:scaleX(var(--rule-scale, 1));
+  }
+  .process-step{
+    transition:background-color .3s ease, padding-left .3s ease;
+  }
+  .process-step.is-lit{
+    background:rgba(236,235,224,.55);
+    padding-left:14px;
+    padding-right:10px;
+  }
 }
 
 /* Sharp 0px-corner #developer architectural blueprint stage — ZERO cropping! */
@@ -1637,6 +1804,9 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
         <p class="hf-meta">Weddings &middot; Corporate<br>Celebrations &middot; TX</p>
       </div>
     </div>
+    <div class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">
+      <i></i><span>Scroll to enter</span><i></i>
+    </div>
   </section>
 
   <!-- ======================================================================
@@ -1645,11 +1815,12 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
   <div class="parchment-world" id="parchmentWorld">
 
     <!-- Mobile Sticky Chapter Bar -->
-    <nav class="mobile-chap-strip" aria-label="Mobile chapters">
+    <nav class="mobile-chap-strip" id="mobileChapStrip" aria-label="Mobile chapters">
       <a class="m-chap active" href="#experience" data-chap="experience"><span class="rn">I.</span> Experience</a>
       <a class="m-chap" href="#included" data-chap="included"><span class="rn">II.</span> Included</a>
       <a class="m-chap" href="#how" data-chap="how"><span class="rn">III.</span> How it works</a>
       <a class="m-chap" href="#book" data-chap="book"><span class="rn">IV.</span> Book your date</a>
+      <span class="mobile-chap-progress" id="mobileChapProgress" aria-hidden="true"></span>
     </nav>
 
     <main>
@@ -1735,6 +1906,16 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
                     <p>Playful multi-shot layouts with props, custom borders, and instant digital sharing.</p>
                   </figcaption>
                 </figure>
+              </div>
+            </div>
+
+            <div class="proof-meter" aria-hidden="true">
+              <div class="proof-meter-top">
+                <span id="proofMeterLabel">Fig. I / IV &mdash; The moment</span>
+                <span class="proof-meter-hint">Scroll &rarr;</span>
+              </div>
+              <div class="proof-meter-bar">
+                <span class="proof-meter-fill" id="proofMeterFill"></span>
               </div>
             </div>
           </div>
@@ -2282,8 +2463,11 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
   /* ---------- Sticky Nav Theme & Active Chapter Tracking ---------- */
   var parchmentWorld = $('parchmentWorld');
   var metaTheme = $('metaThemeColor');
+  var mobileChapProgress = $('mobileChapProgress');
+  var mobileChapStrip = $('mobileChapStrip');
   var chapLinks = Array.prototype.slice.call(document.querySelectorAll('[data-chap]'));
   var chapIds = ['experience','included','how','book'];
+  var lastActiveChap = '';
 
   function syncNavAndChapters(){
     if (parchmentWorld) {
@@ -2294,15 +2478,30 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
         root.setAttribute('data-nav-theme', nextTheme);
         if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f7f7ee' : '#0b0a08');
       }
+      if (mobileChapProgress) {
+        var total = Math.max(1, parchmentWorld.offsetHeight - window.innerHeight);
+        var scrolled = Math.min(Math.max(0, -rect.top), total);
+        mobileChapProgress.style.transform = 'scaleX(' + (scrolled / total).toFixed(4) + ')';
+      }
     }
     var activeId = chapIds[0];
     chapIds.forEach(function(id){
       var sec = $(id);
-      if (sec && sec.getBoundingClientRect().top <= 160) activeId = id;
+      if (sec && sec.getBoundingClientRect().top <= 170) activeId = id;
     });
     chapLinks.forEach(function(a){
       a.classList.toggle('active', a.getAttribute('data-chap') === activeId);
     });
+    if (activeId !== lastActiveChap) {
+      lastActiveChap = activeId;
+      if (mobileChapStrip && window.innerWidth < 860) {
+        var activeMob = mobileChapStrip.querySelector('.m-chap.active');
+        if (activeMob) {
+          var targetScroll = activeMob.offsetLeft - (mobileChapStrip.clientWidth / 2) + (activeMob.offsetWidth / 2);
+          mobileChapStrip.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+        }
+      }
+    }
   }
   window.addEventListener('scroll', syncNavAndChapters, { passive: true });
   syncNavAndChapters();
@@ -2349,6 +2548,33 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    /* Global continuous Da Vinci astrolabe compass rotation on scroll */
+    var dvCircles = document.querySelectorAll('.davinci-overlay svg circle');
+    if (dvCircles.length) {
+      gsap.to(dvCircles[0], {
+        rotation: 180,
+        transformOrigin: '50% 50%',
+        ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.9 }
+      });
+      if (dvCircles[1]) {
+        gsap.to(dvCircles[1], {
+          rotation: -220,
+          transformOrigin: '50% 50%',
+          ease: 'none',
+          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.9 }
+        });
+      }
+    }
+
+    /* Tactile spring pop on backdrop swatches */
+    swatchBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        gsap.fromTo(btn, { scale: 0.94 }, { scale: 1, duration: 0.38, ease: 'back.out(2.2)' });
+      });
+    });
 
     var mm = gsap.matchMedia();
 
@@ -2394,41 +2620,208 @@ textarea{min-height:102px;resize:vertical;line-height:1.65;padding-top:10px;padd
       }
     });
 
-    /* Mobile (<768px): Smooth Parallax without trapping thumb scroll */
+    /* Mobile (<768px): Full Cinematic Choreography — Opening Reveal, Pinned Hero Portal, Scrubbed Codex & Pinned Horizontal Filmstrip */
     mm.add('(max-width: 767px)', function(){
-      var heroImg = document.querySelector('#heroArt img');
-      if (heroImg) {
-        gsap.to(heroImg, {
-          yPercent: 12,
-          scale: 1.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#top',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true
-          }
-        });
+      var heroArtEl = $('heroArt');
+      var heroFrame = $('heroFrame');
+      var heroCue = $('heroScrollCue');
+      var dvOverlay = document.querySelector('.davinci-overlay');
+
+      /* 1. Immediate theatrical opening entrance on load */
+      var introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      if (heroArtEl) introTl.from(heroArtEl, { scale: 1.14, opacity: 0.35, duration: 1.2 }, 0);
+      if (dvOverlay) introTl.from(dvOverlay, { scale: 0.88, opacity: 0, duration: 1.1 }, 0.1);
+      if (heroFrame) {
+        introTl.from(heroFrame, { y: 26, opacity: 0, scale: 0.97, duration: 0.85 }, 0.18);
+        introTl.from('#heroFrame .hf-eyebrow, #heroFrame .hf-wordmark, #heroFrame .hf-headline, #heroFrame .hf-lede, #heroFrame .hf-row, #heroFrame .hf-bottom', {
+          y: 14,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.055,
+          clearProps: 'transform,opacity'
+        }, 0.3);
       }
+
+      /* 2. Pinned Mobile Hero Portal Zoom & Curtain Transition */
+      var mobHeroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#top',
+          start: 'top top',
+          end: '+=64%',
+          pin: true,
+          scrub: 0.4,
+          anticipatePin: 1
+        }
+      });
+      if (heroArtEl) mobHeroTl.to(heroArtEl, { scale: 1.18, yPercent: 7, ease: 'none' }, 0);
+      if (dvOverlay) mobHeroTl.to(dvOverlay, { scale: 1.16, rotation: 18, ease: 'none' }, 0);
+      if (heroCue) mobHeroTl.to(heroCue, { opacity: 0, y: -10, duration: 0.25, ease: 'none' }, 0);
+      if (heroFrame) mobHeroTl.to(heroFrame, { scale: 1.07, yPercent: -13, opacity: 0.06, ease: 'power1.in' }, 0);
+
+      /* 3. Scrubbed Da Vinci Camera-Obscura Machine Inspection */
+      var mobCodex = $('codexImg');
+      if (mobCodex) {
+        gsap.fromTo(mobCodex,
+          { scale: 1.15, xPercent: 4 },
+          {
+            scale: 1.0,
+            xPercent: -6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.codex-intro',
+              start: 'top 92%',
+              end: 'bottom 20%',
+              scrub: 0.45
+            }
+          }
+        );
+      }
+
+      /* 4. Pinned Horizontal Scroll-Scrubbed Archival Proof Filmstrip on Mobile */
+      var track = $('proofTrack');
+      var viewport = $('proofViewport');
+      var meterFill = $('proofMeterFill');
+      var meterLabel = $('proofMeterLabel');
+      var figLabels = [
+        'Fig. I / IV \u2014 The moment',
+        'Fig. II / IV \u2014 The keepsake',
+        'Fig. III / IV \u2014 The crowd',
+        'Fig. IV / IV \u2014 The smile'
+      ];
+
+      if (track && viewport) {
+        var getMobDist = function(){
+          return Math.max(0, track.scrollWidth - viewport.clientWidth);
+        };
+        if (getMobDist() > 20) {
+          var cards = gsap.utils.toArray('#proofTrack .proof-card');
+          var horizTween = gsap.to(track, {
+            x: function(){ return -getMobDist(); },
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#proofPinSection',
+              start: 'top 87px',
+              end: function(){ return '+=' + (getMobDist() + 140); },
+              pin: true,
+              scrub: 0.42,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+              onUpdate: function(self){
+                var p = self.progress;
+                if (meterFill) meterFill.style.transform = 'scaleX(' + (0.25 + p * 0.75).toFixed(3) + ')';
+                if (meterLabel) {
+                  var idx = Math.min(figLabels.length - 1, Math.floor(p * figLabels.length + 0.12));
+                  if (meterLabel.textContent !== figLabels[idx]) meterLabel.textContent = figLabels[idx];
+                }
+              }
+            }
+          });
+
+          /* Per-card rotating blueprint rings & tactile depth during horizontal glide */
+          cards.forEach(function(card, idx){
+            var ring = card.querySelector('.stage-ring');
+            var img = card.querySelector('.blueprint-stage img');
+            if (ring) {
+              gsap.to(ring, {
+                rotation: idx % 2 === 0 ? 140 : -140,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: card,
+                  containerAnimation: horizTween,
+                  start: 'left right',
+                  end: 'right left',
+                  scrub: true
+                }
+              });
+            }
+            if (img && idx > 0) {
+              gsap.fromTo(img,
+                { scale: 0.9, y: 10 },
+                {
+                  scale: 1,
+                  y: 0,
+                  ease: 'power2.out',
+                  scrollTrigger: {
+                    trigger: card,
+                    containerAnimation: horizTween,
+                    start: 'left 95%',
+                    end: 'center 62%',
+                    scrub: true
+                  }
+                }
+              );
+            }
+          });
+        }
+      }
+
+      /* 5. Scrubbed card depth & counter-parallax on Experience cards */
+      gsap.utils.toArray('.split-feature, .ed-card').forEach(function(card){
+        gsap.fromTo(card,
+          { scale: 0.94, y: 26 },
+          {
+            scale: 1,
+            y: 0,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 92%',
+              end: 'top 52%',
+              scrub: 0.35
+            }
+          }
+        );
+      });
+
+      /* 6. Self-drawing architectural hairlines on What's Included specs */
+      gsap.utils.toArray('.spec-item').forEach(function(item){
+        gsap.fromTo(item,
+          { '--rule-scale': 0, x: -12, opacity: 0.25 },
+          {
+            '--rule-scale': 1,
+            x: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 88%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      });
+
+      /* 7. Sequential Roman-numeral step illumination in How It Works */
+      gsap.utils.toArray('.process-step').forEach(function(step){
+        ScrollTrigger.create({
+          trigger: step,
+          start: 'top 66%',
+          end: 'bottom 38%',
+          toggleClass: 'is-lit'
+        });
+      });
     });
 
-    /* Codex Da Vinci Banner subtle parallax */
-    var codexImg = $('codexImg');
-    if (codexImg) {
-      gsap.fromTo(codexImg,
-        { yPercent: -4 },
-        {
-          yPercent: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.codex-intro',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true
+    /* Codex Da Vinci Banner subtle parallax on Desktop */
+    mm.add('(min-width: 768px)', function(){
+      var codexImg = $('codexImg');
+      if (codexImg) {
+        gsap.fromTo(codexImg,
+          { yPercent: -4 },
+          {
+            yPercent: 6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.codex-intro',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true
+            }
           }
-        }
-      );
-    }
+        );
+      }
+    });
 
     /* Editorial reveal choreography across chapters */
     gsap.utils.toArray('[data-ed-reveal]').forEach(function(el){
